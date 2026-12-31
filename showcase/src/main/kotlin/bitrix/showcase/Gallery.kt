@@ -48,7 +48,7 @@ import bitrix.ui.ToastStack
 import bitrix.ui.Toasts
 import kotlin.math.roundToInt
 
-/** Все компоненты библиотеки на одном экране. */
+/** Every component of the library on one screen. */
 @Composable
 fun Gallery(modifier: Modifier = Modifier) {
     val toasts = remember { Toasts() }

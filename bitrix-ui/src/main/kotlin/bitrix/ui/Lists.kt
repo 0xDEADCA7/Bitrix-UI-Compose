@@ -25,7 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Строка списка, нажатие выбирает запись. [faded] приглушает ту, что ещё не готова. */
+/** A list row, a tap selects the record. [faded] mutes one that is not ready yet. */
 @Composable
 fun ListItem(
     title: String,
@@ -41,7 +41,7 @@ fun ListItem(
     Row(
         modifier
             .fillMaxWidth()
-            // На компьютере строка 38, но в неё трудно попасть пальцем.
+            // The desktop row is 38, which is hard to hit with a finger.
             .heightIn(min = 44.dp)
             .plate(source, if (selected) t.border else t.background, t.radius)
             .selectable(selected, source, null, role = Role.Button, onClick = onClick)
@@ -57,7 +57,7 @@ fun ListItem(
     }
 }
 
-/** Пустой список или поиск без результата. В [detail] напиши, что сделать дальше. */
+/** An empty list or a search without results. Use [detail] to say what to do next. */
 @Composable
 fun EmptyState(title: String, detail: String, modifier: Modifier = Modifier, icon: Icon = Icon.Folder) {
     val t = Bitrix.tokens

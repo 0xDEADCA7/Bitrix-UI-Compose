@@ -13,25 +13,25 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Отступ от края экрана до содержимого. */
+/** Space between the edge of the screen and its content. */
 val Edge = 24.dp
 
-/** Просвет между блоками экрана и между двумя кнопками в ряду. */
+/** Space between blocks of a screen and between two buttons in a row. */
 val Gap = 12.dp
 
-/** Цвета и размеры. Компоненты берут стиль только отсюда. */
+/** Colors and sizes, the only source of style for components. */
 @Immutable
 data class Tokens(
-    /** Выбранное, заполненное, главное. */
+    /** Whatever is selected, filled or the most important. */
     val accent: Color = Color(0xFFF4F4F4),
     val ink: Color = Color(0xFFF4F4F4),
     val muted: Color = Color(0xFF9A9A9A),
-    /** Заливка карточек, полей и второстепенных кнопок. */
+    /** The fill of cards, fields and secondary buttons. */
     val surface: Color = Color(0xFF161616),
-    /** Дорожки, разделители и всё, что лежит на [surface]. */
+    /** Tracks, dividers and everything that lies on [surface]. */
     val border: Color = Color(0xFF262626),
     val background: Color = Color(0xFF0A0A0A),
-    /** Только текст ошибки. */
+    /** Only for the text of an error. */
     val error: Color = Color(0xFFFF8A75),
     val height: Dp = 38.dp,
     val gap: Dp = 10.dp,
@@ -39,13 +39,13 @@ data class Tokens(
     val fontSize: TextUnit = 14.sp,
 )
 
-/** Длительности в миллисекундах. Если анимации выключены в настройках Android, они не играют и здесь. */
+/** Durations in milliseconds. Animations turned off in the Android settings do not play here either. */
 @Immutable
 data class Motion(
     val hover: Int = 120,
     val toggle: Int = 140,
     val progress: Int = 250,
-    /** Полный оборот индикатора ожидания. Ноль останавливает его. */
+    /** A full turn of the spinner. Zero stops it. */
     val pulse: Int = 2600,
 ) {
     companion object {
@@ -65,7 +65,7 @@ object Bitrix {
         get() = LocalMotion.current
 }
 
-/** Тема приложения. Вложенная меняет стиль только у своего содержимого: `BitrixTheme(Bitrix.tokens.copy(...))`. */
+/** The theme of an app. A nested one restyles only its own content: `BitrixTheme(Bitrix.tokens.copy(...))`. */
 @Composable
 fun BitrixTheme(tokens: Tokens = Bitrix.tokens, motion: Motion = Bitrix.motion, content: @Composable () -> Unit) {
     CompositionLocalProvider(

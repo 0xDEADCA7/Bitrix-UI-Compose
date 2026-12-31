@@ -39,9 +39,9 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
 /**
- * Одно число из [range]. При [step] больше нуля значение идёт шагами.
+ * One number from [range]. A [step] above zero makes the value move in steps.
  *
- * [onRelease] зовут, когда ползунок отпустили: там удобно делать долгую работу вроде перемотки.
+ * [onRelease] is called when the thumb is let go. Slow work such as seeking a video belongs there.
  */
 @Composable
 fun Slider(
@@ -96,7 +96,7 @@ fun Slider(
                     return if (mirrored) 1 - place else place
                 }
                 awaitEachGesture {
-                    // Палец, который ведут вверх или вниз, прокручивает экран и не трогает значение.
+                    // A finger that moves up or down scrolls the screen and leaves the value alone.
                     val down = awaitFirstDown()
                     val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { event, _ ->
                         event.consume()
@@ -137,7 +137,7 @@ internal fun valueAt(part: Float, range: ClosedFloatingPointRange<Float>, step: 
     val span = range.endInclusive - range.start
     val value = span * fraction(part)
     val snapped = if (step > 0) (value / step).roundToInt() * step else value
-    // Последний шаг может быть короче остальных, но до конца дойти можно всегда.
+    // The last step may be shorter than the others, but the end is always reachable.
     return if (part >= 1f) range.endInclusive else (range.start + snapped).coerceIn(range)
 }
 

@@ -25,20 +25,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 enum class Kind {
-    /** Одно главное действие экрана. */
+    /** The one main action of a screen. */
     Main,
 
-    /** Остальные действия. */
+    /** Every other action. */
     Alt,
 
-    /** Действие пока недоступно. */
+    /** The action is not available yet. */
     Off,
 }
 
 /**
- * Кнопка с подписью. Высота 36–44 внутри строки, ширина тогда по тексту.
+ * A button with a caption. Inside a row use a height of 36–44, and the width follows the text.
  *
- * Высота 56 для действия экрана: такой кнопке задай ширину, поля у неё узкие.
+ * A height of 56 is for the action of a screen. Give such a button a width, its side padding is narrow.
  */
 @Composable
 fun Button(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, kind: Kind = Kind.Alt, height: Dp = 56.dp) {
@@ -62,7 +62,7 @@ fun Button(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, kin
     }
 }
 
-/** Действие без подписи. [label] читает экранный диктор. Заливка [filled] нужна на карточке. */
+/** An action without a caption. Screen readers announce [label]. Use [filled] on a card. */
 @Composable
 fun IconButton(icon: Icon, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 40.dp, filled: Boolean = false) {
     val t = Bitrix.tokens

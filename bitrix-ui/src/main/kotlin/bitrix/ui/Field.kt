@@ -34,7 +34,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Ввод одной строки. Текст хранит [state], его создают через `rememberTextFieldState()`. */
+/** A single line of input. The text lives in [state], create it with `rememberTextFieldState()`. */
 @Composable
 fun Field(
     state: TextFieldState,
@@ -68,7 +68,7 @@ fun Field(
     }
 }
 
-/** Поиск по списку. Крестик с подписью [clearLabel] появляется вместе с текстом. */
+/** Searches a list. A cross labeled [clearLabel] appears together with the text. */
 @Composable
 fun Search(state: TextFieldState, hint: String, clearLabel: String, modifier: Modifier = Modifier) {
     val t = Bitrix.tokens
@@ -101,7 +101,7 @@ fun Search(state: TextFieldState, hint: String, clearLabel: String, modifier: Mo
     }
 }
 
-/** Подсказка на месте пустого текста. */
+/** Shows a hint while the text is empty. */
 private class Hinted(private val state: TextFieldState, private val hint: String, private val pad: Dp, private val height: Dp) : TextFieldDecorator {
     @Composable
     override fun Decoration(innerTextField: @Composable () -> Unit) = Box(Modifier.heightIn(min = height).padding(horizontal = pad), Alignment.CenterStart) {

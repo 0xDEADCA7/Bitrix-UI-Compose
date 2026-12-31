@@ -25,20 +25,20 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
-/** Очередь коротких сообщений. Хранит её приложение: `remember { Toasts() }`. */
+/** A queue of short messages. The app keeps it: `remember { Toasts() }`. */
 @Stable
 class Toasts {
     internal class Notice(val message: String, val millis: Long)
 
     internal val notices = mutableStateListOf<Notice>()
 
-    /** Время пойдёт, когда сообщение появится на экране. */
+    /** The time starts when the message appears on the screen. */
     fun push(message: String, millis: Long = 3000) {
         notices += Notice(message, millis)
     }
 }
 
-/** Показывает до трёх сообщений, остальные ждут. Ошибкам здесь не место: они не должны исчезать сами. */
+/** Shows up to three messages, the rest wait. Errors do not belong here, they must not disappear on their own. */
 @Composable
 fun ToastStack(toasts: Toasts, modifier: Modifier = Modifier) {
     val t = Bitrix.tokens

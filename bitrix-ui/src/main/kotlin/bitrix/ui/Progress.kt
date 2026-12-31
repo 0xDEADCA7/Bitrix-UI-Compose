@@ -23,7 +23,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Доля от 0 до 1. [label] читает экранный диктор. */
+/** A share from 0 to 1. Screen readers announce [label]. */
 @Composable
 fun ProgressBar(part: Float, label: String, modifier: Modifier = Modifier, height: Dp = 6.dp) {
     val t = Bitrix.tokens
@@ -43,7 +43,7 @@ fun ProgressBar(part: Float, label: String, modifier: Modifier = Modifier, heigh
     }
 }
 
-/** Ожидание, у которого нет доли. [label] читает экранный диктор. */
+/** Waiting without a known share. Screen readers announce [label]. */
 @Composable
 fun Spinner(label: String, modifier: Modifier = Modifier, size: Dp = 24.dp) {
     val t = Bitrix.tokens

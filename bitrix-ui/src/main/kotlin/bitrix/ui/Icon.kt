@@ -21,12 +21,12 @@ import androidx.compose.ui.unit.dp
 
 enum class Icon { P2p, Lan, Torrent, Tor, Ngrok, Plus, Close, Minimize, Settings, Copy, Check, Back, Image, Paste, Folder, People, Lock }
 
-/** Иконка без подписи. Если она что-то означает сама по себе, опиши её через `Modifier.semantics`. */
+/** An icon without a label. If it means something on its own, describe it with `Modifier.semantics`. */
 @Composable
 fun Icon(icon: Icon, modifier: Modifier = Modifier, size: Dp = 20.dp, color: Color = Bitrix.tokens.ink) =
     Canvas(modifier.size(size)) { icon(icon, color) }
 
-/** Рисунки те же, что в `icons.rs`, на сетке 24 × 24. */
+/** The same drawings as in `icons.rs`, on a 24 × 24 grid. */
 private fun DrawScope.icon(icon: Icon, color: Color) = scale(size.minDimension / GRID, Offset.Zero) {
     fun square(x: Float, y: Float, width: Float, height: Float, radius: Float, filled: Boolean = false) = drawRoundRect(
         color, Offset(x, y), Size(width, height), CornerRadius(radius), if (filled) Fill else Stroke(STROKE),

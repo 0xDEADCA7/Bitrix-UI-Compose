@@ -47,7 +47,7 @@ import bitrix.ui.Text
 import bitrix.ui.ToastStack
 import bitrix.ui.Toasts
 
-/** Обложка для README: три экрана, собранные из компонентов библиотеки. */
+/** The README cover: three screens built with the library. */
 @Composable
 internal fun Cover(modifier: Modifier) {
     val t = Bitrix.tokens

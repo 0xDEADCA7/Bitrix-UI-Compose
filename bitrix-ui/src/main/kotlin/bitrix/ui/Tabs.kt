@@ -33,12 +33,12 @@ data class Tab(val label: String, val count: Int? = null, val enabled: Boolean =
 
 enum class TabVariant { Segmented, Underline }
 
-/** Переключает разделы одного экрана, от 2 до 5 вкладок. */
+/** Switches between 2 to 5 sections of one screen. */
 @Composable
 fun Tabs(tabs: List<Tab>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, variant: TabVariant = TabVariant.Segmented) =
     Segments(tabs, selected, onSelect, modifier.fillMaxWidth(), variant, Role.Tab)
 
-/** Выбор из двух коротких вариантов, которые видны сразу. [label] читает экранный диктор. */
+/** Picks one of two short options that are both visible. Screen readers announce [label]. */
 @Composable
 fun Choice(options: List<String>, selected: Int, onSelect: (Int) -> Unit, label: String, modifier: Modifier = Modifier) = Segments(
     options.map { Tab(it) },

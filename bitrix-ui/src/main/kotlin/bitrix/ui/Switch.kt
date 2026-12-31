@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/** Включает и выключает настройку сразу. [label] читает экранный диктор. */
+/** Turns a setting on or off at once. Screen readers announce [label]. */
 @Composable
 fun Switch(on: Boolean, onChange: (Boolean) -> Unit, label: String, modifier: Modifier = Modifier) {
     val t = Bitrix.tokens

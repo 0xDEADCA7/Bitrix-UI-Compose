@@ -25,9 +25,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
-// То, что рисуют все компоненты: отклик на нажатие, кольцо фокуса и стрелка.
+// What all components draw: press feedback, the focus ring and the arrow.
 
-/** Смешивает цвета так же, как egui. Встроенный `lerp` считает в другом пространстве и даёт другие оттенки. */
+/** Mixes colors the way egui does. The built-in `lerp` works in another color space and gives other shades. */
 internal fun mix(from: Color, to: Color, part: Float) = Color(
     from.red + (to.red - from.red) * part,
     from.green + (to.green - from.green) * part,
@@ -35,13 +35,13 @@ internal fun mix(from: Color, to: Color, part: Float) = Color(
     from.alpha + (to.alpha - from.alpha) * part,
 )
 
-/** Доля от 0 до 1 из любого числа, даже из NaN. */
+/** A share from 0 to 1 out of any number, even NaN. */
 internal fun fraction(value: Float) = if (value.isNaN()) 0f else value.coerceIn(0f, 1f)
 
 @Composable
 internal fun animated(target: Float, millis: Int): State<Float> = animateFloatAsState(target, tween(millis, easing = LinearEasing))
 
-/** Заливка, которая светлеет под пальцем и указателем. */
+/** A fill that gets lighter under a finger or a pointer. */
 @Composable
 internal fun Modifier.plate(source: InteractionSource, fill: Color, radius: Dp): Modifier {
     val pressed by source.collectIsPressedAsState()
@@ -60,7 +60,7 @@ internal fun Modifier.plate(source: InteractionSource, fill: Color, radius: Dp):
     }.ring(focused, radius)
 }
 
-/** Кольцо вокруг того, что выбрано клавиатурой, и вокруг поля ввода. */
+/** A ring around what the keyboard has selected and around a text field in use. */
 @Composable
 internal fun Modifier.ring(visible: Boolean, radius: Dp): Modifier {
     val ink = Bitrix.tokens.ink
@@ -77,7 +77,7 @@ internal fun Modifier.ring(visible: Boolean, radius: Dp): Modifier {
     }
 }
 
-/** Стрелка вниз. При [turn], равном 1, смотрит вверх. */
+/** An arrow that points down, or up when [turn] is 1. */
 internal fun DrawScope.chevron(color: Color, turn: Float) {
     val wing = 5.dp.toPx()
     val tip = 2.5.dp.toPx() * (1 - 2 * turn)
@@ -89,7 +89,7 @@ internal fun DrawScope.chevron(color: Color, turn: Float) {
     drawPath(path, color, style = Stroke(1.7.dp.toPx()))
 }
 
-/** Рисует слева направо, а в языках с письмом справа налево наоборот. */
+/** Draws from left to right, and mirrored in right-to-left languages. */
 internal fun DrawScope.fromStart(draw: DrawScope.() -> Unit) =
     if (layoutDirection == LayoutDirection.Rtl) scale(-1f, 1f, block = draw) else draw()
 

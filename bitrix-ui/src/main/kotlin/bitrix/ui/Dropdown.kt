@@ -40,7 +40,7 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 
-/** Выбор одного из трёх и более вариантов. [label] читает экранный диктор. */
+/** Picks one of three or more options. Screen readers announce [label]. */
 @Composable
 fun Dropdown(options: List<String>, selected: Int, onSelect: (Int) -> Unit, label: String, modifier: Modifier = Modifier) {
     val t = Bitrix.tokens
@@ -81,7 +81,7 @@ fun Dropdown(options: List<String>, selected: Int, onSelect: (Int) -> Unit, labe
 @Composable
 private fun Options(options: List<String>, selected: Int, modifier: Modifier, onSelect: (Int) -> Unit) {
     val t = Bitrix.tokens
-    // Выбранная строка видна сразу, даже в длинном списке.
+    // The selected row is visible at once, even in a long list.
     val above = with(LocalDensity.current) { ROW.roundToPx() } * (selected - ROWS / 2)
     val scroll = rememberScrollState(above.coerceAtLeast(0))
     Column(
@@ -109,7 +109,7 @@ private fun Options(options: List<String>, selected: Int, modifier: Modifier, on
     }
 }
 
-/** Ставит список под кнопкой, а если внизу не хватает места, над ней. */
+/** Puts the list under the button, or above it when there is no room below. */
 private class Below(private val gap: Int) : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
         val below = anchorBounds.bottom + gap
@@ -119,6 +119,6 @@ private class Below(private val gap: Int) : PopupPositionProvider {
     }
 }
 
-/** На компьютере строка 37, но в неё трудно попасть пальцем. */
+/** The desktop row is 37, which is hard to hit with a finger. */
 private val ROW = 42.dp
 private const val ROWS = 8

@@ -16,9 +16,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /**
- * Блок экрана. Компоненты внутри на тон светлее, поэтому с карточкой не сливаются.
+ * A block of a screen. Components inside are one shade lighter, so they stand out on it.
  *
- * С [rows] строки [Setting] стоят вплотную друг к другу и к краям.
+ * With [rows], the [Setting] rows touch each other and the upper and lower edges.
  */
 @Composable
 fun Card(modifier: Modifier = Modifier, rows: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
@@ -34,7 +34,7 @@ fun Card(modifier: Modifier = Modifier, rows: Boolean = false, content: @Composa
     }
 }
 
-/** Строка настроек: слева название с пояснением, справа место под [control]. */
+/** A row of settings: a title with a note on the left, [control] on the right. */
 @Composable
 fun Setting(title: String, modifier: Modifier = Modifier, note: String = "", control: @Composable () -> Unit = {}) {
     val t = Bitrix.tokens

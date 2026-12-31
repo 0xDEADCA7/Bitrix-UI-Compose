@@ -23,7 +23,7 @@ private val Geist = FontFamily(
     },
 )
 
-/** Текст шрифтом Geist. То, что не поместилось в [lines], заменяет многоточие. */
+/** Text set in Geist. An ellipsis replaces what does not fit into [lines]. */
 @Composable
 fun Text(
     text: String,
@@ -41,7 +41,7 @@ internal fun textStyle(size: TextUnit, weight: FontWeight, color: Color, align: 
     fontWeight = weight,
     fontFamily = Geist,
     textAlign = align,
-    // Крупные буквы без этого стоят слишком свободно.
+    // Large letters are too loose without this.
     letterSpacing = if (size.value >= LARGE_TEXT) (-0.03).em else TextUnit.Unspecified,
     lineHeight = (size.value * LINE_HEIGHT).roundToInt().sp,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),

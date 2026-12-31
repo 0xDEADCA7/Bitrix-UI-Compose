@@ -22,7 +22,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Рисует картинки на компьютере, без телефона. Они лежат в `showcase/build`, для README их копируют в `docs`. */
+/** Draws the pictures without a phone. They land in `showcase/build`, copies for the README are in `docs`. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w1200dp-h2200dp-xhdpi")

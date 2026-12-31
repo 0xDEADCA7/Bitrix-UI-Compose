@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.compose)
 }
 
-// По этому имени библиотеку находит чужая сборка через includeBuild.
+// Other builds find the library by this name through includeBuild.
 group = "bitrix.ui"
 
 android {
@@ -11,7 +11,7 @@ android {
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
-    // Начиная с Android 8 работает переменная насыщенность шрифта.
+    // Variable font weight works since Android 8.
     defaultConfig { minSdk = 26 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
