@@ -6,6 +6,13 @@ import org.junit.Test
 
 class MathTest {
     @Test
+    fun `initials keep emoji whole`() {
+        assertEquals("AL", initials("Ada King Lovelace"))
+        assertEquals("🎙", initials("🎙"))
+        assertEquals("?", initials("  "))
+    }
+
+    @Test
     fun `colors mix like in egui`() {
         assertEquals(Color(0xFF262626), mix(Color(0xFF161616), Color(0xFF363636), 0.5f))
     }

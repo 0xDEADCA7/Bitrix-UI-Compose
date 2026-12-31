@@ -25,6 +25,7 @@ import bitrix.ui.Bitrix
 import bitrix.ui.Button
 import bitrix.ui.Card
 import bitrix.ui.Choice
+import bitrix.ui.DropZone
 import bitrix.ui.Dropdown
 import bitrix.ui.Edge
 import bitrix.ui.EmptyState
@@ -32,8 +33,10 @@ import bitrix.ui.Field
 import bitrix.ui.Gap
 import bitrix.ui.Icon
 import bitrix.ui.IconButton
+import bitrix.ui.Identity
 import bitrix.ui.Kind
 import bitrix.ui.ListItem
+import bitrix.ui.Presence
 import bitrix.ui.ProgressBar
 import bitrix.ui.Search
 import bitrix.ui.Setting
@@ -44,6 +47,7 @@ import bitrix.ui.Tab
 import bitrix.ui.TabVariant
 import bitrix.ui.Tabs
 import bitrix.ui.Text
+import bitrix.ui.TileProgress
 import bitrix.ui.ToastStack
 import bitrix.ui.Toasts
 import kotlin.math.roundToInt
@@ -60,6 +64,13 @@ fun Gallery(modifier: Modifier = Modifier) {
         Fields()
         Numbers()
         Records()
+        Section("People") {
+            Card {
+                Identity("Ada Lovelace", "Online", face = 7, presence = Presence.Online)
+                Identity("Alan Turing", "Was here yesterday", face = 4, presence = Presence.Offline)
+                Identity("Grace Hopper", "No portrait yet")
+            }
+        }
         Section("Empty state") { EmptyState("Nothing found", "Try another word") }
         Section("Icons") {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -111,12 +122,15 @@ private fun Settings() = Section("Settings") {
 private fun Sections() = Section("Tabs") {
     var section by remember { mutableIntStateOf(0) }
     var filter by remember { mutableIntStateOf(1) }
+    var page by remember { mutableIntStateOf(0) }
+    Tabs(listOf(Tab("Translate"), Tab("Queue"), Tab("History")), page, { page = it }, variant = TabVariant.Plain)
     Tabs(listOf(Tab("File"), Tab("Link"), Tab("Queue", 3)), section, { section = it })
     Tabs(listOf(Tab("All"), Tab("New", 12), Tab("Archive", enabled = false)), filter, { filter = it }, variant = TabVariant.Underline)
 }
 
 @Composable
-private fun Fields() = Section("Fields") {
+private fun Fields() = Section("Fields and files") {
+    DropZone("Choose a video or audio", {}, note = "Several files at once are fine")
     Field(rememberTextFieldState(), "Device name")
     Field(rememberTextFieldState("secret"), "Password", password = true)
     Search(rememberTextFieldState("Laundromat"), "Name or role", "Clear search")
@@ -132,6 +146,8 @@ private fun Numbers() = Section("Numbers and progress") {
         }
         Slider(volume, { volume = it }, "Volume")
         ProgressBar(volume, "Loading")
+        TileProgress(volume, "Loading")
+        TileProgress(null, "Loading")
         Row(horizontalArrangement = Arrangement.spacedBy(Gap), verticalAlignment = Alignment.CenterVertically) {
             Spinner("Loading")
             Text("Loading", color = Bitrix.tokens.muted)

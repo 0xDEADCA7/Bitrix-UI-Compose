@@ -2,6 +2,7 @@ package bitrix.ui
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -31,12 +32,47 @@ import kotlin.math.abs
 @Immutable
 data class Tab(val label: String, val count: Int? = null, val enabled: Boolean = true)
 
-enum class TabVariant { Segmented, Underline }
+enum class TabVariant {
+    Segmented,
+    Underline,
+
+    /** Only words, for the header of an app. */
+    Plain,
+}
 
 /** Switches between 2 to 5 sections of one screen. */
 @Composable
 fun Tabs(tabs: List<Tab>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, variant: TabVariant = TabVariant.Segmented) =
-    Segments(tabs, selected, onSelect, modifier.fillMaxWidth(), variant, Role.Tab)
+    if (variant == TabVariant.Plain) {
+        PlainTabs(tabs, selected, onSelect, modifier)
+    } else {
+        Segments(tabs, selected, onSelect, modifier.fillMaxWidth(), variant, Role.Tab)
+    }
+
+@Composable
+private fun PlainTabs(tabs: List<Tab>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier) {
+    val t = Bitrix.tokens
+    // Words are 20 apart, 16 of it belongs to the touch areas.
+    Row(modifier.selectableGroup(), Arrangement.spacedBy(4.dp)) {
+        tabs.forEachIndexed { index, tab ->
+            val source = remember { MutableInteractionSource() }
+            val focused by source.collectIsFocusedAsState()
+            val lit by animated(if (index == selected) 1f else 0f, Bitrix.motion.toggle)
+            Box(
+                Modifier
+                    .heightIn(min = 44.dp)
+                    .ring(focused, 10.dp)
+                    .selectable(index == selected, source, null, tab.enabled, Role.Tab) { onSelect(index) }
+                    .padding(horizontal = 8.dp),
+                Alignment.Center,
+            ) {
+                Text(tab.words(), weight = FontWeight.Medium, color = if (tab.enabled) mix(t.muted, t.ink, lit) else t.muted.copy(alpha = 0.55f))
+            }
+        }
+    }
+}
+
+private fun Tab.words() = if (count == null) label else "$label  $count"
 
 /** Picks one of two short options that are both visible. Screen readers announce [label]. */
 @Composable
@@ -93,7 +129,7 @@ private fun Segments(tabs: List<Tab>, selected: Int, onSelect: (Int) -> Unit, mo
                 Alignment.Center,
             ) {
                 Text(
-                    if (tab.count == null) tab.label else "${tab.label}  ${tab.count}",
+                    tab.words(),
                     size = t.fontSize,
                     weight = if (!segmented && index == selected) FontWeight.SemiBold else FontWeight.Medium,
                     color = when {

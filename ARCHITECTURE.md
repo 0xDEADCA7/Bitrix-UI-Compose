@@ -11,7 +11,7 @@ Two Gradle modules.
 
 Dependencies go from top to bottom.
 
-1. **Components:** `Buttons`, `Switch`, `Tabs`, `Dropdown`, `Field`, `Slider`, `Progress`, `Card`, `Lists`, `Toasts`. They barely know about each other.
+1. **Components:** `Buttons`, `Switch`, `Tabs`, `Dropdown`, `Field`, `Slider`, `Progress`, `Card`, `Lists`, `Avatar`, `DropZone`, `Toasts`. They barely know about each other.
 2. **Drawing:** `Paint` (press feedback, focus ring, arrow, color mixing), `Text`, `Icon`.
 3. **Style:** `Theme` with `Tokens` and `Motion`.
 
@@ -36,9 +36,9 @@ Dependencies go from top to bottom.
 ## Not ported yet
 
 1. **Forms and actions:** `Checkbox`, `Radio`, `Chip`, `Badge`, `Favorite`, `HoldButton`, `RangeSlider`, `Knob`, `ReorderList`, `Menu`.
-2. **Progress and data:** transfer screens, `TileProgress`, `Stepper`, `Skeleton`, `LoadingCard`, `RingProgress`, `AnimatedCounter`, charts and sound.
-3. **People and catalog:** `Avatar`, `Identity`, `Table`, `Pagination`, `Poster`, `Banner`, `Filmstrip`.
+2. **Progress and data:** transfer screens, `Stepper`, `Skeleton`, `LoadingCard`, `RingProgress`, `AnimatedCounter`, charts and sound.
+3. **People and catalog:** `AvatarGroup`, `Table`, `Pagination`, `Poster`, `Banner`, `Filmstrip`.
 4. **Codes and access:** `PinPad`, `PinInput`, `NumericKeypad`, `Qr`.
 5. **Style:** the Manrope, Onest and JetBrains Mono fonts, the Tabler and Phosphor icon sets.
 
-A phone does not need the `WindowFrame` window border, `DropZone` or tabs in the window title.
+A phone does not need the `WindowFrame` window border.

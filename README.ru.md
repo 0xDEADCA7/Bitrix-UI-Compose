@@ -78,9 +78,9 @@ fun SettingsScreen(onSave: () -> Unit) = BitrixTheme {
 | --- | --- |
 | Действия | `Button`, `IconButton` |
 | Выбор | `Switch`, `Choice`, `Tabs`, `Dropdown` |
-| Ввод | `Field`, `Search`, `Slider` |
-| Блоки и списки | `Card`, `Setting`, `ListItem`, `EmptyState` |
-| Процесс и сообщения | `ProgressBar`, `Spinner`, `ToastStack` |
+| Ввод | `Field`, `Search`, `Slider`, `DropZone` |
+| Блоки и списки | `Card`, `Setting`, `ListItem`, `EmptyState`, `Avatar`, `Identity` |
+| Процесс и сообщения | `ProgressBar`, `TileProgress`, `Spinner`, `ToastStack` |
 | Стиль | `BitrixTheme`, `Tokens`, `Motion`, `Text`, 17 векторных иконок `Icon` |
 
 <details>

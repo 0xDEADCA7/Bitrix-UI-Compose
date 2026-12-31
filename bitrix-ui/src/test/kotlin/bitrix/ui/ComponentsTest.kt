@@ -39,6 +39,21 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "w400dp-h800dp-mdpi")
 class ComponentsTest {
+    @Test
+    fun `plain tabs and drop zone react to a tap`() {
+        var page by mutableIntStateOf(0)
+        var taps = 0
+        show {
+            Column {
+                Tabs(listOf(Tab("One"), Tab("Two")), page, { page = it }, variant = TabVariant.Plain)
+                DropZone("Files", { taps++ }, note = "Tap")
+            }
+        }
+        compose.onNodeWithText("Two").performClick().assertIsSelected()
+        compose.onNodeWithText("Files").performClick()
+        assertEquals(1, taps)
+    }
+
     @get:Rule val compose = createComposeRule()
 
     private fun show(content: @Composable () -> Unit) = compose.setContent { BitrixTheme(content = content) }
