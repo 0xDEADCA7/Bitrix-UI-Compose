@@ -48,36 +48,36 @@ class ComponentsTest {
         var clicks = 0
         show {
             Column {
-                Button("Да", { clicks++ })
-                Button("Нет", { clicks += 100 }, kind = Kind.Off)
+                Button("Yes", { clicks++ })
+                Button("No", { clicks += 100 }, kind = Kind.Off)
             }
         }
-        compose.onNodeWithText("Да").performClick()
-        compose.onNodeWithText("Нет").assertIsNotEnabled().performClick()
+        compose.onNodeWithText("Yes").performClick()
+        compose.onNodeWithText("No").assertIsNotEnabled().performClick()
         assertEquals(1, clicks)
     }
 
     @Test
     fun `switch turns on`() {
         var on by mutableStateOf(false)
-        show { Switch(on, { on = it }, "Звук") }
-        compose.onNodeWithContentDescription("Звук").performClick().assertIsOn()
+        show { Switch(on, { on = it }, "Sound") }
+        compose.onNodeWithContentDescription("Sound").performClick().assertIsOn()
     }
 
     @Test
     fun `disabled tab stays unselected`() {
         var selected by mutableIntStateOf(0)
-        show { Tabs(listOf(Tab("Файл"), Tab("Ссылка"), Tab("Архив", enabled = false)), selected, { selected = it }) }
-        compose.onNodeWithText("Ссылка").performClick().assertIsSelected()
-        compose.onNodeWithText("Архив").performClick()
+        show { Tabs(listOf(Tab("File"), Tab("Link"), Tab("Archive", enabled = false)), selected, { selected = it }) }
+        compose.onNodeWithText("Link").performClick().assertIsSelected()
+        compose.onNodeWithText("Archive").performClick()
         assertEquals(1, selected)
     }
 
     @Test
     fun `dropdown selects and closes`() {
         var selected by mutableIntStateOf(0)
-        show { Dropdown(listOf("Русский", "English", "Deutsch"), selected, { selected = it }, "Язык", Modifier.width(200.dp)) }
-        compose.onNodeWithContentDescription("Язык").performClick()
+        show { Dropdown(listOf("Русский", "English", "Deutsch"), selected, { selected = it }, "Language", Modifier.width(200.dp)) }
+        compose.onNodeWithContentDescription("Language").performClick()
         compose.onNodeWithText("Deutsch").performClick()
         assertEquals(2, selected)
         compose.onNodeWithText("English").assertDoesNotExist()
@@ -86,10 +86,10 @@ class ComponentsTest {
     @Test
     fun `search clears its text`() {
         val state = TextFieldState()
-        show { Search(state, "Поиск", "Очистить") }
-        compose.onNodeWithContentDescription("Очистить").assertDoesNotExist()
-        compose.onNodeWithContentDescription("Поиск").performTextInput("дубляж")
-        compose.onNodeWithContentDescription("Очистить").performClick()
+        show { Search(state, "Search", "Clear") }
+        compose.onNodeWithContentDescription("Clear").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Search").performTextInput("dubbing")
+        compose.onNodeWithContentDescription("Clear").performClick()
         assertEquals("", state.text.toString())
     }
 
@@ -97,8 +97,8 @@ class ComponentsTest {
     fun `slider follows the finger and reports the release once`() {
         var value by mutableFloatStateOf(0f)
         var releases = 0
-        show { Slider(value, { value = it }, "Громкость", Modifier.width(224.dp), onRelease = { releases++ }) }
-        val slider = compose.onNodeWithContentDescription("Громкость")
+        show { Slider(value, { value = it }, "Volume", Modifier.width(224.dp), onRelease = { releases++ }) }
+        val slider = compose.onNodeWithContentDescription("Volume")
         slider.performTouchInput { swipe(center.copy(x = 12f), center.copy(x = 162f), 300) }
         assertEquals(0.75f, value, 0.01f)
         assertEquals(1, releases)
@@ -115,11 +115,11 @@ class ComponentsTest {
         show {
             Column(Modifier.verticalScroll(scroll)) {
                 Spacer(Modifier.height(400.dp))
-                Slider(value, { value = it }, "Громкость", Modifier.width(224.dp))
+                Slider(value, { value = it }, "Volume", Modifier.width(224.dp))
                 Spacer(Modifier.height(900.dp))
             }
         }
-        compose.onNodeWithContentDescription("Громкость").performTouchInput { swipe(center.copy(x = 20f), center.copy(x = 24f, y = -200f), 300) }
+        compose.onNodeWithContentDescription("Volume").performTouchInput { swipe(center.copy(x = 20f), center.copy(x = 24f, y = -200f), 300) }
         compose.waitForIdle()
         assertEquals(0.5f, value)
         assertTrue(scroll.value > 0)
@@ -130,26 +130,26 @@ class ComponentsTest {
         val toasts = Toasts()
         show {
             Column {
-                Button("Сообщить", { repeat(4) { toasts.push("Сообщение $it", 2000) } })
+                Button("Notify", { repeat(4) { toasts.push("Message $it", 2000) } })
                 ToastStack(toasts)
             }
         }
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
-        compose.onNodeWithText("Сообщить").performClick()
+        compose.onNodeWithText("Notify").performClick()
         compose.mainClock.advanceTimeBy(500)
-        compose.onNodeWithText("Сообщение 2").assertExists()
-        compose.onNodeWithText("Сообщение 3").assertDoesNotExist()
+        compose.onNodeWithText("Message 2").assertExists()
+        compose.onNodeWithText("Message 3").assertDoesNotExist()
         compose.mainClock.advanceTimeBy(2000)
-        compose.onNodeWithText("Сообщение 0").assertDoesNotExist()
-        compose.onNodeWithText("Сообщение 3").assertExists()
+        compose.onNodeWithText("Message 0").assertDoesNotExist()
+        compose.onNodeWithText("Message 3").assertExists()
         compose.mainClock.advanceTimeBy(2500)
         assertTrue(toasts.notices.isEmpty())
     }
 
     @Test
     fun `list rows are tall enough for a finger`() {
-        show { ListItem("Запись", {}) }
-        compose.onNodeWithText("Запись").assertHeightIsAtLeast(44.dp)
+        show { ListItem("Record", {}) }
+        compose.onNodeWithText("Record").assertHeightIsAtLeast(44.dp)
     }
 }
