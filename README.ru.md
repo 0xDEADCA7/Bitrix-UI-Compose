@@ -13,7 +13,7 @@
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-444)](#быстрый-старт)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-444)](LICENSE)
 
-<a href="#быстрый-старт">Быстрый старт</a> &nbsp;·&nbsp; <a href="#компоненты">Компоненты</a> &nbsp;·&nbsp; <a href="#тема">Тема</a> &nbsp;·&nbsp; <a href="ARCHITECTURE.md">Архитектура</a>
+<a href="#быстрый-старт">Быстрый старт</a> &nbsp;·&nbsp; <a href="#компоненты">Компоненты</a> &nbsp;·&nbsp; <a href="#тема">Тема</a> &nbsp;·&nbsp; <a href="ARCHITECTURE.md">Архитектура (на английском)</a>
 
 <a href="README.md">English</a> &nbsp;·&nbsp; <strong>Русский</strong>
 
@@ -89,7 +89,7 @@ fun SettingsScreen(onSave: () -> Unit) = BitrixTheme {
 <img alt="Все компоненты библиотеки на одном экране" src="docs/gallery.png">
 </details>
 
-Галочки, ввод PIN, QR-коды, графики, таблицы и аватары ещё впереди. [Что осталось перенести](ARCHITECTURE.md#что-ещё-не-перенесено)
+Галочки, ввод PIN, QR-коды, графики, таблицы и аватары ещё впереди. [Что осталось перенести, на английском](ARCHITECTURE.md#not-ported-yet)
 
 ## Тема
 

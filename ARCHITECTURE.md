@@ -1,44 +1,44 @@
-# Архитектура
+# Architecture
 
-Два модуля Gradle.
+Two Gradle modules.
 
-| Модуль | За что отвечает |
+| Module | Responsibility |
 | --- | --- |
-| `bitrix-ui` | Библиотека. Зависит только от Compose Foundation |
-| `showcase` | Приложение-витрина: все компоненты на одном экране. Библиотека о нём не знает |
+| `bitrix-ui` | The library. Depends only on Compose Foundation |
+| `showcase` | An app with every component on one screen. The library knows nothing about it |
 
-## Слои библиотеки
+## Library layers
 
-Зависимости идут сверху вниз.
+Dependencies go from top to bottom.
 
-1. **Компоненты:** `Buttons`, `Switch`, `Tabs`, `Dropdown`, `Field`, `Slider`, `Progress`, `Card`, `Lists`, `Toasts`. Друг о друге почти не знают.
-2. **Рисование:** `Paint` (отклик на нажатие, кольцо фокуса, стрелка, смешивание цветов), `Text`, `Icon`.
-3. **Стиль:** `Theme` с `Tokens` и `Motion`.
+1. **Components:** `Buttons`, `Switch`, `Tabs`, `Dropdown`, `Field`, `Slider`, `Progress`, `Card`, `Lists`, `Toasts`. They barely know about each other.
+2. **Drawing:** `Paint` (press feedback, focus ring, arrow, color mixing), `Text`, `Icon`.
+3. **Style:** `Theme` with `Tokens` and `Motion`.
 
-## Решения
+## Decisions
 
-- **Источник стиля один.** Размеры и цвета взяты из [DESIGN_SYSTEM.md](https://github.com/0xDEADCA7/Bitrix-UI/blob/main/DESIGN_SYSTEM.md) и кода Bitrix UI, версия `ce1f25d`. Если там что-то поменялось, переносим сюда, а не наоборот.
-- **Без Material.** Его компоненты не повторить точно, и он попал бы в каждое приложение.
-- **Состояние хранит приложение.** Компонент показывает значение и сообщает об изменении. Исключения: текст поля живёт в `TextFieldState`, очередь сообщений в `Toasts`.
-- **Токены вложенные.** `Card` делает `surface` и `border` внутри себя на тон светлее, поэтому компоненты на ней видны без настроек.
-- **Подписи для диктора обязательны** там, где у компонента нет своего текста.
+- **One source of style.** Sizes and colors come from [DESIGN_SYSTEM.md](https://github.com/0xDEADCA7/Bitrix-UI/blob/main/DESIGN_SYSTEM.md) and the code of Bitrix UI at `ce1f25d`. Changes go from there to here, never the other way.
+- **No Material.** Its components cannot match the design exactly, and every app would have to ship it.
+- **The app owns the state.** A component shows a value and reports a change. Two exceptions: the text of a field lives in `TextFieldState`, and the message queue lives in `Toasts`.
+- **Tokens nest.** `Card` makes `surface` and `border` one shade lighter for its content, so components stand out on it without extra setup.
+- **Screen reader labels are required** wherever a component has no text of its own.
 
-## Чем отличается от версии для компьютера
+## Differences from the desktop version
 
-| Что | Компьютер | Android | Почему |
+| What | Desktop | Android | Why |
 | --- | --- | --- | --- |
-| Строка `ListItem` | 38 | 44 | Палец крупнее указателя |
-| Строка открытого списка | 37 | 42 | То же |
-| Высота текста | В точках | В `sp`, компонент растёт | Крупный шрифт в настройках телефона |
-| `Slider` | Реагирует сразу | Ждёт движения вбок | Иначе прокрутка экрана меняла бы значение |
-| Анимации | `Motion::OFF` | `Motion.Off` и настройка Android | Выключаются во всей системе сразу |
+| `ListItem` row | 38 | 44 | A finger is larger than a pointer |
+| Row of an open dropdown | 37 | 42 | Same |
+| Text size | Points | `sp`, the component grows | Large text in the phone settings |
+| `Slider` | Reacts at once | Waits for a sideways move or a tap | Scrolling the screen would change the value |
+| Animations | `Motion::OFF` | `Motion.Off` and the Android setting | One switch for the whole phone |
 
-## Что ещё не перенесено
+## Not ported yet
 
-1. **Формы и действия:** `Checkbox`, `Radio`, `Chip`, `Badge`, `Favorite`, `HoldButton`, `RangeSlider`, `Knob`, `ReorderList`, `Menu`.
-2. **Процесс и данные:** экраны передачи, `TileProgress`, `Stepper`, `Skeleton`, `LoadingCard`, `RingProgress`, `AnimatedCounter`, графики и звук.
-3. **Люди и каталог:** `Avatar`, `Identity`, `Table`, `Pagination`, `Poster`, `Banner`, `Filmstrip`.
-4. **Код и доступ:** `PinPad`, `PinInput`, `NumericKeypad`, `Qr`.
-5. **Стиль:** шрифты Manrope, Onest и JetBrains Mono, наборы иконок Tabler и Phosphor.
+1. **Forms and actions:** `Checkbox`, `Radio`, `Chip`, `Badge`, `Favorite`, `HoldButton`, `RangeSlider`, `Knob`, `ReorderList`, `Menu`.
+2. **Progress and data:** transfer screens, `TileProgress`, `Stepper`, `Skeleton`, `LoadingCard`, `RingProgress`, `AnimatedCounter`, charts and sound.
+3. **People and catalog:** `Avatar`, `Identity`, `Table`, `Pagination`, `Poster`, `Banner`, `Filmstrip`.
+4. **Codes and access:** `PinPad`, `PinInput`, `NumericKeypad`, `Qr`.
+5. **Style:** the Manrope, Onest and JetBrains Mono fonts, the Tabler and Phosphor icon sets.
 
-На телефоне не нужны рамка окна `WindowFrame`, `DropZone` и вкладки в шапке окна.
+A phone does not need the `WindowFrame` window border, `DropZone` or tabs in the window title.

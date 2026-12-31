@@ -13,7 +13,7 @@
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-444)](#quick-start)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-444)](LICENSE)
 
-<a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#components">Components</a> &nbsp;·&nbsp; <a href="#theming">Theming</a> &nbsp;·&nbsp; <a href="ARCHITECTURE.md">Architecture (Russian)</a>
+<a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#components">Components</a> &nbsp;·&nbsp; <a href="#theming">Theming</a> &nbsp;·&nbsp; <a href="ARCHITECTURE.md">Architecture</a>
 
 <strong>English</strong> &nbsp;·&nbsp; <a href="README.ru.md">Русский</a>
 
@@ -89,7 +89,7 @@ fun SettingsScreen(onSave: () -> Unit) = BitrixTheme {
 <img alt="Every component of the library on one screen" src="docs/gallery.png">
 </details>
 
-Checkboxes, PIN entry, QR codes, charts, tables and avatars are still to come. [What is left, in Russian](ARCHITECTURE.md#что-ещё-не-перенесено)
+Checkboxes, PIN entry, QR codes, charts, tables and avatars are still to come. [What is left](ARCHITECTURE.md#not-ported-yet)
 
 ## Theming
 
