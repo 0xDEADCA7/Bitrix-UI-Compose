@@ -34,7 +34,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** A single line of input. The text lives in [state], create it with `rememberTextFieldState()`. */
+/** A line of input, or a box of [lines] lines that scrolls inside. The text lives in [state], create it with `rememberTextFieldState()`. */
 @Composable
 fun Field(
     state: TextFieldState,
@@ -43,6 +43,7 @@ fun Field(
     password: Boolean = false,
     keyboard: KeyboardOptions = KeyboardOptions.Default,
     onDone: KeyboardActionHandler? = null,
+    lines: Int = 1,
 ) {
     val t = Bitrix.tokens
     val source = remember { MutableInteractionSource() }
@@ -54,7 +55,7 @@ fun Field(
         .semantics { contentDescription = hint }
     val style = textStyle(t.fontSize, FontWeight.Normal, t.ink)
     val cursor = SolidColor(t.accent)
-    val decorator = Hinted(state, hint, t.gap, t.height)
+    val decorator = Hinted(state, hint, t.gap, t.height, if (lines == 1) 0.dp else t.gap)
     if (password) {
         BasicSecureTextField(
             state, look, textStyle = style, keyboardOptions = keyboard, onKeyboardAction = onDone,
@@ -63,7 +64,7 @@ fun Field(
     } else {
         BasicTextField(
             state, look, textStyle = style, keyboardOptions = keyboard, onKeyboardAction = onDone,
-            lineLimits = TextFieldLineLimits.SingleLine, interactionSource = source, cursorBrush = cursor, decorator = decorator,
+            lineLimits = if (lines == 1) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(lines, lines), interactionSource = source, cursorBrush = cursor, decorator = decorator,
         )
     }
 }
@@ -102,9 +103,9 @@ fun Search(state: TextFieldState, hint: String, clearLabel: String, modifier: Mo
 }
 
 /** Shows a hint while the text is empty. */
-private class Hinted(private val state: TextFieldState, private val hint: String, private val pad: Dp, private val height: Dp) : TextFieldDecorator {
+private class Hinted(private val state: TextFieldState, private val hint: String, private val pad: Dp, private val height: Dp, private val above: Dp = 0.dp) : TextFieldDecorator {
     @Composable
-    override fun Decoration(innerTextField: @Composable () -> Unit) = Box(Modifier.heightIn(min = height).padding(horizontal = pad), Alignment.CenterStart) {
+    override fun Decoration(innerTextField: @Composable () -> Unit) = Box(Modifier.heightIn(min = height).padding(pad, above), if (above > 0.dp) Alignment.TopStart else Alignment.CenterStart) {
         if (state.text.isEmpty()) Text(hint, size = Bitrix.tokens.fontSize, color = Bitrix.tokens.muted)
         innerTextField()
     }
