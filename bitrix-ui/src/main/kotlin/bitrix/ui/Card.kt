@@ -39,7 +39,7 @@ fun Card(modifier: Modifier = Modifier, rows: Boolean = false, content: @Composa
 fun Setting(title: String, modifier: Modifier = Modifier, note: String = "", control: @Composable () -> Unit = {}) {
     val t = Bitrix.tokens
     Row(
-        modifier.fillMaxWidth().heightIn(min = if (note.isEmpty()) 56.dp else 72.dp).padding(vertical = 8.dp),
+        modifier.fillMaxWidth().heightIn(min = if (note.isEmpty()) 50.dp else 66.dp).padding(vertical = 5.dp),
         Arrangement.spacedBy(Gap),
         Alignment.CenterVertically,
     ) {
