@@ -15,6 +15,8 @@
 
 <a href="#быстрый-старт">Быстрый старт</a> &nbsp;·&nbsp; <a href="#компоненты">Компоненты</a> &nbsp;·&nbsp; <a href="#тема">Тема</a> &nbsp;·&nbsp; <a href="ARCHITECTURE.md">Архитектура (на английском)</a>
 
+<a href="https://github.com/0xDEADCA7/Bitrix-UI/blob/main/README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/ru-desktop-dark.png"><img alt="Версия для ПК" src="docs/ru-desktop.png" height="48"></picture></a>
+
 <a href="README.md">English</a> &nbsp;·&nbsp; <strong>Русский</strong>
 
 </div>

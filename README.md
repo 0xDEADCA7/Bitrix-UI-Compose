@@ -15,6 +15,8 @@
 
 <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#components">Components</a> &nbsp;·&nbsp; <a href="#theming">Theming</a> &nbsp;·&nbsp; <a href="ARCHITECTURE.md">Architecture</a>
 
+<a href="https://github.com/0xDEADCA7/Bitrix-UI"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/en-desktop-dark.png"><img alt="Desktop version" src="docs/en-desktop.png" height="48"></picture></a>
+
 <strong>English</strong> &nbsp;·&nbsp; <a href="README.ru.md">Русский</a>
 
 </div>
